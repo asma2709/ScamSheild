@@ -1,6 +1,7 @@
 import { cn } from "../../utils/cn.js";
 
 const STYLES = {
+  critical: { label: "Critical risk", cls: "bg-high/15 text-high border-high/50", dot: "bg-high" },
   high: { label: "High risk", cls: "bg-high/10 text-high border-high/35", dot: "bg-high" },
   medium: { label: "Medium risk", cls: "bg-medium/12 text-medium border-medium/35", dot: "bg-medium" },
   low: { label: "Low risk", cls: "bg-low/12 text-low border-low/35", dot: "bg-low" },

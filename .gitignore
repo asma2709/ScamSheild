@@ -26,6 +26,7 @@ __pycache__/
 # ML artefacts and temporary files
 ml/saved_models/*.joblib
 ml/saved_models/*.pkl
+ml/saved_models/**/*.tar.gz
 ml/datasets/*.csv
 ml/datasets/**/*.csv
 ml/datasets/*.zip

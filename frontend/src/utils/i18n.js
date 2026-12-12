@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
     nav_history: "Analysis History",
     nav_saved: "Saved Reports",
     nav_profile: "Profile",
+    nav_settings: "Settings",
     nav_logout: "Logout",
 
     btn_analyze: "Analyze opportunity",
@@ -81,6 +82,7 @@ export const TRANSLATIONS = {
     nav_history: "ஆய்வு வரலாறு",
     nav_saved: "சேமித்த அறிக்கைகள்",
     nav_profile: "சுயவிவரம்",
+    nav_settings: "அமைப்புகள்",
     nav_logout: "வெளியேறு",
 
     btn_analyze: "வாய்ப்பை ஆய்வு செய்",

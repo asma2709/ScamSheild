@@ -1,15 +1,18 @@
+import { useCallback, useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Button from "../components/ui/Button.jsx";
+import EmptyState from "../components/ui/EmptyState.jsx";
+import ErrorState from "../components/ui/ErrorState.jsx";
 import Icon from "../components/ui/Icon.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
 import OpportunityCard from "../components/ui/OpportunityCard.jsx";
 import RiskBadge from "../components/ui/RiskBadge.jsx";
-import SampleDataNotice from "../components/ui/SampleDataNotice.jsx";
 import StatCard from "../components/ui/StatCard.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-import { CATEGORIES, categoryIcon, categoryLabel, formatDate } from "../utils/constants.js";
-import { sampleAnalyses, sampleSavedReports } from "../utils/sampleData.js";
+import { getDashboardRequest } from "../services/analysisService.js";
+import { categoryIcon, categoryLabel, formatDate } from "../utils/constants.js";
 
-const RISK_COLORS = { high: "#B85C50", medium: "#C28B42", low: "#527A60" };
+const RISK_COLORS = { critical: "#9E3F35", high: "#B85C50", medium: "#C28B42", low: "#527A60" };
 const TOOLTIP_STYLE = {
   background: "#FFFCF7",
   border: "1px solid #E4D9CA",
@@ -21,25 +24,51 @@ const TOOLTIP_STYLE = {
 export default function Dashboard() {
   const { user } = useAuth();
   const firstName = user?.full_name?.split(" ")[0];
-  const total = sampleAnalyses.length;
-  const count = (lvl) => sampleAnalyses.filter((a) => a.riskLevel === lvl).length;
-  const safeCount = count("low");
-  const suspiciousCount = count("medium") + count("high");
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadDashboard = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await getDashboardRequest();
+      setData(res);
+    } catch (err) {
+      setError(err.response?.data?.detail || "Could not load your dashboard metrics.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  if (loading) return <LoadingState label="Loading your security dashboard…" className="py-16" />;
+  if (error) return <ErrorState title="Could not load dashboard" message={error} onRetry={loadDashboard} />;
+
+  const total = data?.total_analyses ?? 0;
+  const safeCount = data?.safe_opportunities ?? 0;
+  const suspiciousCount = data?.suspicious_opportunities ?? 0;
+  const savedCount = data?.saved_reports ?? 0;
+  const dist = data?.risk_distribution ?? { low: 0, medium: 0, high: 0, critical: 0 };
 
   const distribution = [
-    { name: "High risk", key: "high", value: count("high") },
-    { name: "Medium risk", key: "medium", value: count("medium") },
-    { name: "Low risk", key: "low", value: safeCount },
-  ];
+    { name: "Critical risk", key: "critical", value: dist.critical ?? 0 },
+    { name: "High risk", key: "high", value: dist.high ?? 0 },
+    { name: "Medium risk", key: "medium", value: dist.medium ?? 0 },
+    { name: "Low risk", key: "low", value: dist.low ?? 0 },
+  ].filter((d) => d.value > 0 || d.key !== "critical");
 
-  const categoryData = CATEGORIES.map((c) => {
-    const items = sampleAnalyses.filter((a) => a.category === c.value);
-    return {
-      name: c.plural,
-      total: items.length,
-      flagged: items.filter((a) => a.riskLevel !== "low").length,
-    };
-  });
+  const categoryData = data?.category_breakdown ?? [];
+  const recent = (data?.recent_analyses ?? []).map((item) => ({
+    ...item,
+    category: item.opportunity_type,
+    date: item.analyzed_at,
+    riskLevel: item.risk_level,
+    score: item.risk_score,
+  }));
 
   return (
     <div className="space-y-8">
@@ -56,16 +85,12 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <SampleDataNotice>
-        <strong>Demonstration data.</strong> These metrics, charts, and records are sample data for previewing the dashboard. Your real checks will appear here once accounts and analysis are connected.
-      </SampleDataNotice>
-
       {/* Overview stat cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total analyses" value={total} icon="scan" accent="cyan" note="Sample checks recorded" />
+        <StatCard label="Total analyses" value={total} icon="scan" accent="cyan" note="Checks saved to your account" />
         <StatCard label="Safe opportunities" value={safeCount} icon="shieldCheck" accent="low" note="Low-risk offers" />
-        <StatCard label="Suspicious opportunities" value={suspiciousCount} icon="alert" accent="high" note="Moderate & high risk" />
-        <StatCard label="Saved reports" value={sampleSavedReports.length} icon="bookmark" accent="violet" note="Bookmarked for review" />
+        <StatCard label="Suspicious opportunities" value={suspiciousCount} icon="alert" accent="high" note="Medium, high & critical" />
+        <StatCard label="Saved reports" value={savedCount} icon="bookmark" accent="violet" note="Bookmarked for review" />
       </div>
 
       {/* Charts row */}
@@ -74,7 +99,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 id="cat-chart-title" className="text-lg font-bold text-ink">Checks by category</h3>
-              <p className="text-sm text-dim">Total vs. flagged offers (sample data)</p>
+              <p className="text-sm text-dim">Total vs. flagged offers in your account</p>
             </div>
             <span className="rounded-lg bg-raised px-2.5 py-1 text-xs font-semibold text-primary">Activity</span>
           </div>
@@ -92,7 +117,7 @@ export default function Dashboard() {
           </div>
           <div className="mt-3 flex flex-wrap gap-5 text-xs font-medium text-dim">
             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-primary" />Total checked</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-info" />Flagged (medium/high)</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-info" />Flagged (medium/high/critical)</span>
           </div>
         </section>
 
@@ -100,7 +125,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 id="dist-title" className="text-lg font-bold text-ink">Risk distribution</h3>
-              <p className="text-sm text-dim">Across {total} sample analyses</p>
+              <p className="text-sm text-dim">Across {total} recorded {total === 1 ? "analysis" : "analyses"}</p>
             </div>
             <span className="rounded-lg bg-raised px-2.5 py-1 text-xs font-semibold text-primary">Classification</span>
           </div>
@@ -108,10 +133,12 @@ export default function Dashboard() {
             <div className="relative h-56 min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={distribution} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="88%" paddingAngle={3} stroke="none">
-                    {distribution.map((d) => <Cell key={d.key} fill={RISK_COLORS[d.key]} />)}
+                  <Pie data={total ? distribution : [{ name: "No data", key: "low", value: 1 }]} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="88%" paddingAngle={3} stroke="none">
+                    {(total ? distribution : [{ key: "low" }]).map((d) => (
+                      <Cell key={d.key} fill={total ? RISK_COLORS[d.key] : "#EDE5D8"} />
+                    ))}
                   </Pie>
-                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={{ color: "#302820" }} />
+                  {total > 0 && <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={{ color: "#302820" }} />}
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
@@ -127,7 +154,7 @@ export default function Dashboard() {
                     {d.name}
                   </span>
                   <span className="font-semibold text-ink tabular-nums">
-                    {d.value} <span className="text-xs text-dim">({Math.round((d.value / total) * 100)}%)</span>
+                    {d.value} <span className="text-xs text-dim">({total ? Math.round((d.value / total) * 100) : 0}%)</span>
                   </span>
                 </li>
               ))}
@@ -141,52 +168,61 @@ export default function Dashboard() {
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h3 id="recent-title" className="text-lg font-bold text-ink">Recent analysis activity</h3>
-            <p className="text-sm text-dim">Latest sample opportunity checks</p>
+            <p className="text-sm text-dim">Your latest opportunity verification checks</p>
           </div>
           <Button to="/history" variant="ghost" size="sm" iconRight="chevronRight">View all</Button>
         </div>
 
-        {/* Desktop table */}
-        <div className="hidden overflow-x-auto md:block">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-edge text-xs font-semibold tracking-wider text-dim uppercase">
-                <th className="pb-3 pr-4">Opportunity</th>
-                <th className="pb-3 px-4">Category</th>
-                <th className="pb-3 px-4">Date</th>
-                <th className="pb-3 px-4">Risk level</th>
-                <th className="pb-3 px-4">Score</th>
-                <th className="pb-3 pl-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-edge">
-              {sampleAnalyses.slice(0, 5).map((a) => (
-                <tr key={a.id} className="transition-colors hover:bg-base/60">
-                  <td className="py-3.5 pr-4 font-semibold text-ink">{a.title}</td>
-                  <td className="py-3.5 px-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-raised px-2 py-0.5 text-xs font-semibold text-primary">
-                      <Icon name={categoryIcon(a.category)} className="h-3.5 w-3.5" />{categoryLabel(a.category)}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4 text-dim tabular-nums">{formatDate(a.date)}</td>
-                  <td className="py-3.5 px-4"><RiskBadge level={a.riskLevel} /></td>
-                  <td className="py-3.5 px-4 font-semibold text-ink tabular-nums">{a.score}/100</td>
-                  <td className="py-3.5 pl-4 text-right">
-                    <Button to={`/results?id=${a.id}`} variant="secondary" size="sm">View report</Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {recent.length === 0 ? (
+          <EmptyState
+            icon="scan"
+            title="No analyses yet"
+            message="Run your first job, internship, or hackathon check to see live statistics and reports here."
+            action={<Button to="/analyze" icon="scan">Analyze an opportunity</Button>}
+          />
+        ) : (
+          <>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-edge text-xs font-semibold tracking-wider text-dim uppercase">
+                    <th className="pb-3 pr-4">Opportunity</th>
+                    <th className="pb-3 px-4">Category</th>
+                    <th className="pb-3 px-4">Date</th>
+                    <th className="pb-3 px-4">Risk level</th>
+                    <th className="pb-3 px-4">Score</th>
+                    <th className="pb-3 pl-4 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-edge">
+                  {recent.map((a) => (
+                    <tr key={a.id} className="transition-colors hover:bg-base/60">
+                      <td className="py-3.5 pr-4 font-semibold text-ink">{a.title}</td>
+                      <td className="py-3.5 px-4">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-raised px-2 py-0.5 text-xs font-semibold text-primary">
+                          <Icon name={categoryIcon(a.category)} className="h-3.5 w-3.5" />{categoryLabel(a.category)}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-dim tabular-nums">{formatDate(a.date)}</td>
+                      <td className="py-3.5 px-4"><RiskBadge level={a.riskLevel} /></td>
+                      <td className="py-3.5 px-4 font-semibold text-ink tabular-nums">{a.score}/100</td>
+                      <td className="py-3.5 pl-4 text-right">
+                        <Button to={`/results?id=${a.id}`} variant="secondary" size="sm">View report</Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-        {/* Mobile cards */}
-        <div className="space-y-3 md:hidden">
-          {sampleAnalyses.slice(0, 4).map((a) => (
-            <OpportunityCard key={a.id} item={a}
-              actions={<Button to={`/results?id=${a.id}`} variant="secondary" size="sm">View</Button>} />
-          ))}
-        </div>
+            <div className="space-y-3 md:hidden">
+              {recent.slice(0, 4).map((a) => (
+                <OpportunityCard key={a.id} item={a}
+                  actions={<Button to={`/results?id=${a.id}`} variant="secondary" size="sm">View</Button>} />
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       {/* Quick actions */}

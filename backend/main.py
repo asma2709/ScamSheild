@@ -13,11 +13,16 @@ from pymongo.errors import PyMongoError
 
 from app.config import get_settings
 from app.database.mongodb import DatabaseNotConfiguredError, close_connection, init_database
+from app.routes.adaption import router as adaption_router
+from app.routes.analyze import router as analyze_router
 from app.routes.auth import router as auth_router
 from app.routes.health import router as health_router
+from app.routes.history import router as history_router
 from app.routes.opportunities import router as opportunities_router
+from app.routes.profile import router as profile_router
 from app.routes.records import analyses_router, documents_router, reports_router
 from app.services.exceptions import ServiceError
+from app.services.ml_service import ml_manager
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 settings = get_settings()
@@ -25,6 +30,7 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    ml_manager.load()  # load ML model once at startup
     init_database()  # never raises: logs the status, creates missing collections/indexes when Atlas is reachable
     yield
     close_connection()
@@ -39,9 +45,13 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_cr
 app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(opportunities_router)
+app.include_router(analyze_router)
+app.include_router(history_router)
+app.include_router(profile_router)
 app.include_router(analyses_router)
 app.include_router(reports_router)
 app.include_router(documents_router)
+app.include_router(adaption_router)
 
 
 @app.exception_handler(RequestValidationError)

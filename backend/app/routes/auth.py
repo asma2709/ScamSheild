@@ -6,6 +6,7 @@ from pymongo.collection import Collection
 from pymongo.errors import PyMongoError
 
 from app.config import get_settings
+from app.middleware.rate_limit import rate_limit_auth
 from app.routes.deps import get_current_user, users_collection
 from app.schemas.auth import LoginRequest, MessageResponse, RegisterRequest, RegisterResponse, TokenResponse, UserPublic
 from app.services import user_service
@@ -17,7 +18,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 _DB_DOWN = HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The database is temporarily unavailable. Please try again.")
 
 
-@router.post("/register", response_model=RegisterResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/register", response_model=RegisterResponse, status_code=status.HTTP_201_CREATED, dependencies=[Depends(rate_limit_auth)])
 def register(body: RegisterRequest, users: Collection = Depends(users_collection)) -> RegisterResponse:
     try:
         if user_service.find_by_email(users, body.email):
@@ -31,7 +32,7 @@ def register(body: RegisterRequest, users: Collection = Depends(users_collection
     return RegisterResponse(message="Account created. You can now log in.", user=user_service.to_public(doc))
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("/login", response_model=TokenResponse, dependencies=[Depends(rate_limit_auth)])
 def login(body: LoginRequest, users: Collection = Depends(users_collection)) -> TokenResponse:
     try:
         doc = user_service.find_by_email(users, body.email)

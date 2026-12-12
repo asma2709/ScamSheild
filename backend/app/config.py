@@ -32,12 +32,27 @@ class Settings:
         self.jwt_algorithm: str = os.getenv("JWT_ALGORITHM", "HS256").strip()
         self.access_token_expire_minutes: int = _int_env("ACCESS_TOKEN_EXPIRE_MINUTES", 60)
         self.frontend_url: str = os.getenv("FRONTEND_URL", "http://localhost:5173").strip()
+        # Adaption AI AutoScientist settings (optional; secrets stay in .env only)
+        self.adaption_api_key: str = os.getenv("ADAPTION_API_KEY", "").strip()
+        self.adaption_model_name: str = os.getenv("ADAPTION_MODEL_NAME", "").strip()
+        raw_adaption_url = (
+            os.getenv("ADAPTION_API_BASE_URL", "").strip()
+            or os.getenv("ADAPTION_BASE_URL", "").strip()
+            or "https://api.prod.adaptionlabs.ai/api/v1"
+        )
+        self.adaption_api_base_url: str = raw_adaption_url.rstrip("/")
+        self.adaption_dataset_id: str = os.getenv("ADAPTION_DATASET_ID", "").strip()
+        self.adaption_timeout_seconds: float = float(max(5, _int_env("ADAPTION_TIMEOUT_SECONDS", 30)))
 
     @property
     def cors_origins(self) -> list[str]:
         origins = {u.strip().rstrip("/") for u in self.frontend_url.split(",") if u.strip()}
-        origins.update({"http://localhost:5173", "http://127.0.0.1:5173"})
+        origins.update({"http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"})
         return sorted(origins)
+
+    @property
+    def adaption_configured(self) -> bool:
+        return bool(self.adaption_api_key) and "<" not in self.adaption_api_key
 
     @property
     def jwt_configured(self) -> bool:

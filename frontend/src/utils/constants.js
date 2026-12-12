@@ -5,10 +5,10 @@ export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localh
 export const CATEGORIES = [
   { value: "job", label: "Job", plural: "Jobs", icon: "briefcase" },
   { value: "internship", label: "Internship", plural: "Internships", icon: "cap" },
-  { value: "hackathon", label: "Hackathon", plural: "Hackathons", icon: "trophy" },
 ];
 
 export const RISK_LEVELS = [
+  { value: "critical", label: "Critical risk" },
   { value: "high", label: "High risk" },
   { value: "medium", label: "Medium risk" },
   { value: "low", label: "Low risk" },
@@ -22,5 +22,8 @@ export const LANGUAGES = [
 export const categoryLabel = (v) => CATEGORIES.find((c) => c.value === v)?.label ?? v;
 export const categoryIcon = (v) => CATEGORIES.find((c) => c.value === v)?.icon ?? "file";
 
-export const formatDate = (iso) =>
-  new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+export const formatDate = (iso) => {
+  if (!iso) return "—";
+  const d = new Date(iso.includes("T") ? iso : `${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+};

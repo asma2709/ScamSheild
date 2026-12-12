@@ -41,6 +41,7 @@ export default function App() {
             <Route path="/history" element={<History />} />
             <Route path="/saved" element={<Saved />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Profile />} />
           </Route>
         </Route>
       </Routes>

@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button.jsx";
 import FormInput from "../components/ui/FormInput.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import Modal from "../components/ui/Modal.jsx";
-import { LANGUAGES } from "../utils/constants.js";
-import { cn } from "../utils/cn.js";
-import { passwordStrength } from "../utils/validation.js";
-import { usePreferences } from "../context/PreferencesContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import { usePreferences } from "../context/PreferencesContext.jsx";
+import { useToast } from "../context/ToastContext.jsx";
+import { changePasswordRequest, deleteAccountRequest, getProfileRequest, updateProfileRequest } from "../services/profileService.js";
+import { cn } from "../utils/cn.js";
+import { LANGUAGES } from "../utils/constants.js";
+import { passwordStrength } from "../utils/validation.js";
 
 function Toggle({ id, label, description, checked, onChange }) {
   return (
@@ -27,11 +29,13 @@ const languageLabel = (code) => LANGUAGES.find((l) => l.value === code)?.label ?
 
 export default function Profile() {
   const { user, logout } = useAuth();
+  const notify = useToast();
   const navigate = useNavigate();
   const onLogout = async () => { await logout(); navigate("/login", { replace: true }); };
   const { language, setLanguage, t } = usePreferences();
 
   const [info, setInfo] = useState({ institution: "", course: "", year: "" });
+  const [savingInfo, setSavingInfo] = useState(false);
   const [infoNotice, setInfoNotice] = useState("");
   const [prefs, setPrefs] = useState({ autoSave: true, voiceRead: false, emailAlerts: false });
 
@@ -40,20 +44,86 @@ export default function Profile() {
   const [pwForm, setPwForm] = useState({ current: "", next: "", confirm: "" });
   const [pwErrors, setPwErrors] = useState({});
   const [pwNotice, setPwNotice] = useState("");
+  const [pwSaving, setPwSaving] = useState(false);
 
   // Delete account modal state
   const [delOpen, setDelOpen] = useState(false);
   const [delConfirmText, setDelConfirmText] = useState("");
   const [delNotice, setDelNotice] = useState("");
+  const [delSaving, setDelSaving] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    getProfileRequest()
+      .then((p) => {
+        if (cancelled) return;
+        setInfo({
+          institution: p.institution || "",
+          course: p.course || "",
+          year: p.year_of_study || "",
+        });
+        if (p.preferences) {
+          setPrefs({
+            autoSave: Boolean(p.preferences.auto_save),
+            voiceRead: Boolean(p.preferences.voice_read),
+            emailAlerts: Boolean(p.preferences.email_alerts),
+          });
+        }
+        if (p.preferred_language) setLanguage(p.preferred_language);
+      })
+      .catch(() => { /* keep initial defaults if offline */ });
+    return () => { cancelled = true; };
+  }, [setLanguage]);
 
   const updateInfo = (f) => (e) => { setInfo({ ...info, [f]: e.target.value }); setInfoNotice(""); };
 
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
-    setInfoNotice("Profile changes are validated locally, but saving student details to the server requires a backend profile update endpoint (not connected yet).");
+    setSavingInfo(true);
+    setInfoNotice("");
+    try {
+      await updateProfileRequest({
+        institution: info.institution,
+        course: info.course,
+        year_of_study: info.year,
+        preferred_language: language,
+        preferences: {
+          auto_save: prefs.autoSave,
+          voice_read: prefs.voiceRead,
+          email_alerts: prefs.emailAlerts,
+        },
+      });
+      setInfoNotice("Your profile details and preferences have been saved.");
+      notify({ type: "success", title: "Profile updated", message: "Saved to your account." });
+    } catch (err) {
+      setInfoNotice(err.response?.data?.detail || "Could not save profile changes.");
+    } finally {
+      setSavingInfo(false);
+    }
   };
 
-  const handleChangePassword = (e) => {
+  const handleLanguageChange = async (code) => {
+    setLanguage(code);
+    try {
+      await updateProfileRequest({ preferred_language: code });
+    } catch { /* saved locally via PreferencesContext */ }
+  };
+
+  const handlePrefToggle = async (key, value) => {
+    const next = { ...prefs, [key]: value };
+    setPrefs(next);
+    try {
+      await updateProfileRequest({
+        preferences: {
+          auto_save: next.autoSave,
+          voice_read: next.voiceRead,
+          email_alerts: next.emailAlerts,
+        },
+      });
+    } catch { /* ignore transient error */ }
+  };
+
+  const handleChangePassword = async (e) => {
     e.preventDefault();
     const errs = {};
     if (!pwForm.current) errs.current = "Enter your current password.";
@@ -62,13 +132,38 @@ export default function Profile() {
     if (pwForm.confirm !== pwForm.next) errs.confirm = "Passwords do not match.";
     setPwErrors(errs);
     if (Object.keys(errs).length) { setPwNotice(""); return; }
-    setPwNotice("Password inputs are valid, but changing your password requires a backend endpoint (not connected yet). Your password was not changed.");
+
+    setPwSaving(true);
+    setPwNotice("");
+    try {
+      const res = await changePasswordRequest({
+        currentPassword: pwForm.current,
+        newPassword: pwForm.next,
+        confirmPassword: pwForm.confirm,
+      });
+      notify({ type: "success", title: "Password updated", message: res.message });
+      setPwOpen(false);
+    } catch (err) {
+      setPwNotice(err.response?.data?.detail || "Could not update password.");
+    } finally {
+      setPwSaving(false);
+    }
   };
 
-  const handleDeleteAccount = (e) => {
+  const handleDeleteAccount = async (e) => {
     e.preventDefault();
-    if (delConfirmText !== "DELETE") return;
-    setDelNotice("Account deletion requires a backend endpoint (not connected yet). Your account was not deleted.");
+    if (delConfirmText !== "DELETE" || delSaving) return;
+    setDelSaving(true);
+    setDelNotice("");
+    try {
+      await deleteAccountRequest(delConfirmText);
+      notify({ type: "info", title: "Account deleted", message: "Your account and records were removed." });
+      await logout();
+      navigate("/login", { replace: true });
+    } catch (err) {
+      setDelNotice(err.response?.data?.detail || "Could not delete account.");
+      setDelSaving(false);
+    }
   };
 
   const pwStrength = passwordStrength(pwForm.next);
@@ -124,16 +219,16 @@ export default function Profile() {
               </div>
             )}
             <div className="mt-6 flex justify-end">
-              <Button type="submit">{t("btn_save_changes")}</Button>
+              <Button type="submit" disabled={savingInfo}>{savingInfo ? "Saving…" : t("btn_save_changes")}</Button>
             </div>
           </form>
 
           <section className="arctic-card rounded-2xl border border-edge bg-surface p-5 sm:p-6">
             <h3 className="text-lg font-bold text-ink">{t("profile_lang_heading")}</h3>
-            <p className="mt-1 text-sm text-dim">Used for results, navigation, and the voice assistant. Saved on this device now.</p>
+            <p className="mt-1 text-sm text-dim">Used for results, navigation, and the voice assistant.</p>
             <div role="radiogroup" aria-label="Preferred language" className="mt-4 flex flex-wrap gap-3">
               {LANGUAGES.map((l) => (
-                <button key={l.value} type="button" role="radio" aria-checked={language === l.value} onClick={() => setLanguage(l.value)}
+                <button key={l.value} type="button" role="radio" aria-checked={language === l.value} onClick={() => handleLanguageChange(l.value)}
                   className={cn("rounded-lg border px-4 py-2.5 font-semibold transition-colors",
                     language === l.value ? "border-primary bg-raised text-primary" : "border-edge text-dim hover:border-edge-strong hover:text-ink")}>
                   {l.label}
@@ -144,17 +239,17 @@ export default function Profile() {
 
           <section className="arctic-card rounded-2xl border border-edge bg-surface p-5 sm:p-6">
             <h3 className="text-lg font-bold text-ink">{t("profile_prefs_heading")}</h3>
-            <p className="mt-1 text-sm text-dim">These settings will sync with your account in a later release.</p>
+            <p className="mt-1 text-sm text-dim">Control how your analyses and safety alerts behave.</p>
             <div className="mt-2 divide-y divide-edge">
-              <Toggle id="t-save" label="Save every analysis" description="Keep each check in your history automatically." checked={prefs.autoSave} onChange={(v) => setPrefs({ ...prefs, autoSave: v })} />
-              <Toggle id="t-voice" label="Read results aloud" description="Play the summary after each analysis." checked={prefs.voiceRead} onChange={(v) => setPrefs({ ...prefs, voiceRead: v })} />
-              <Toggle id="t-email" label="Email safety tips" description="Occasional tips about new scam patterns." checked={prefs.emailAlerts} onChange={(v) => setPrefs({ ...prefs, emailAlerts: v })} />
+              <Toggle id="t-save" label="Save every analysis" description="Keep each check in your history automatically." checked={prefs.autoSave} onChange={(v) => handlePrefToggle("autoSave", v)} />
+              <Toggle id="t-voice" label="Read results aloud" description="Play the summary after each analysis." checked={prefs.voiceRead} onChange={(v) => handlePrefToggle("voiceRead", v)} />
+              <Toggle id="t-email" label="Email safety tips" description="Occasional tips about new scam patterns." checked={prefs.emailAlerts} onChange={(v) => handlePrefToggle("emailAlerts", v)} />
             </div>
           </section>
 
           <section className="arctic-card rounded-2xl border border-edge bg-surface p-5 sm:p-6">
             <h3 className="text-lg font-bold text-ink">{t("profile_security_heading")}</h3>
-            <p className="mt-1 text-sm text-dim">Manage your password or account removal.</p>
+            <p className="mt-1 text-sm text-dim">Manage your password or permanent account removal.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button variant="secondary" icon="lock" onClick={() => { setPwForm({ current: "", next: "", confirm: "" }); setPwErrors({}); setPwNotice(""); setPwOpen(true); }}>
                 {t("btn_change_password")}
@@ -187,32 +282,32 @@ export default function Profile() {
           <FormInput id="pw-confirm" label="Confirm new password" type="password" icon="lock" value={pwForm.confirm}
             onChange={(e) => { setPwForm({ ...pwForm, confirm: e.target.value }); setPwErrors({ ...pwErrors, confirm: "" }); }} error={pwErrors.confirm} />
           {pwNotice && (
-            <div role="status" className="flex gap-2.5 rounded-lg border border-edge-strong bg-raised p-3 text-sm text-ink">
-              <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div role="status" className="flex gap-2.5 rounded-lg border border-high/30 bg-high/10 p-3 text-sm text-high">
+              <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
               <p>{pwNotice}</p>
             </div>
           )}
           <div className="flex justify-end gap-2.5 pt-2">
             <Button variant="ghost" onClick={() => setPwOpen(false)}>Cancel</Button>
-            <Button type="submit">Update password</Button>
+            <Button type="submit" disabled={pwSaving}>{pwSaving ? "Updating…" : "Update password"}</Button>
           </div>
         </form>
       </Modal>
 
       {/* Delete Account Confirmation Modal */}
-      <Modal open={delOpen} title="Delete your account?" description="This will permanently remove your account and all saved reports once backend deletion is enabled." onClose={() => setDelOpen(false)}>
+      <Modal open={delOpen} title="Delete your account?" description="This permanently removes your account, analyses, and saved reports." onClose={() => setDelOpen(false)}>
         <form onSubmit={handleDeleteAccount} className="space-y-4">
           <FormInput id="del-confirm" label='Type "DELETE" to confirm' value={delConfirmText}
             onChange={(e) => { setDelConfirmText(e.target.value); setDelNotice(""); }} placeholder="DELETE" />
           {delNotice && (
-            <div role="status" className="flex gap-2.5 rounded-lg border border-edge-strong bg-raised p-3 text-sm text-ink">
-              <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div role="status" className="flex gap-2.5 rounded-lg border border-high/30 bg-high/10 p-3 text-sm text-high">
+              <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
               <p>{delNotice}</p>
             </div>
           )}
           <div className="flex justify-end gap-2.5 pt-2">
             <Button variant="ghost" onClick={() => setDelOpen(false)}>Cancel</Button>
-            <Button type="submit" variant="danger" disabled={delConfirmText !== "DELETE"}>Delete account</Button>
+            <Button type="submit" variant="danger" disabled={delConfirmText !== "DELETE" || delSaving}>{delSaving ? "Deleting…" : "Delete account"}</Button>
           </div>
         </form>
       </Modal>

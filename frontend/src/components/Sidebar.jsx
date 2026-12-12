@@ -11,6 +11,7 @@ export const NAV_ITEMS = [
   { to: "/history", label: "Analysis History", labelKey: "nav_history", icon: "history" },
   { to: "/saved", label: "Saved Reports", labelKey: "nav_saved", icon: "bookmark" },
   { to: "/profile", label: "Profile", labelKey: "nav_profile", icon: "user" },
+  { to: "/settings", label: "Settings", labelKey: "nav_settings", icon: "shield" },
 ];
 
 /** App sidebar. Fixed on large screens, slide-in drawer below lg. */

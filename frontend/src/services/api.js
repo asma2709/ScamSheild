@@ -3,7 +3,7 @@ import { API_BASE_URL } from "../utils/constants.js";
 import { clearToken, getToken } from "./tokenStorage.js";
 
 // Shared Axios instance. Attaches the JWT (when present) to every request.
-const api = axios.create({ baseURL: API_BASE_URL, timeout: 8000 });
+const api = axios.create({ baseURL: API_BASE_URL, timeout: 20000 });
 
 api.interceptors.request.use((config) => {
   const token = getToken();

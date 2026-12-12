@@ -1,0 +1,85 @@
+{
+  "dataset": "train_enriched.csv",
+  "rows": 12422,
+  "cv": "5-fold StratifiedGroupKFold",
+  "thresholds": [
+    {
+      "decision_threshold": -0.4,
+      "accuracy": 0.9713,
+      "precision": 0.6218,
+      "recall": 0.8362,
+      "f1_score": 0.7133,
+      "macro_f1": 0.8491,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 270,
+      "fn": 87,
+      "tp": 444
+    },
+    {
+      "decision_threshold": -0.25,
+      "accuracy": 0.98,
+      "precision": 0.7582,
+      "recall": 0.7797,
+      "f1_score": 0.7688,
+      "macro_f1": 0.8792,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 132,
+      "fn": 117,
+      "tp": 414
+    },
+    {
+      "decision_threshold": -0.15,
+      "accuracy": 0.9833,
+      "precision": 0.8306,
+      "recall": 0.7665,
+      "f1_score": 0.7973,
+      "macro_f1": 0.8943,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 83,
+      "fn": 124,
+      "tp": 407
+    },
+    {
+      "decision_threshold": -0.1,
+      "accuracy": 0.9835,
+      "precision": 0.8453,
+      "recall": 0.7514,
+      "f1_score": 0.7956,
+      "macro_f1": 0.8935,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 73,
+      "fn": 132,
+      "tp": 399
+    },
+    {
+      "decision_threshold": 0.0,
+      "accuracy": 0.984,
+      "precision": 0.8879,
+      "recall": 0.7156,
+      "f1_score": 0.7925,
+      "macro_f1": 0.8921,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 48,
+      "fn": 151,
+      "tp": 380
+    },
+    {
+      "decision_threshold": 0.1,
+      "accuracy": 0.9841,
+      "precision": 0.9282,
+      "recall": 0.6817,
+      "f1_score": 0.7861,
+      "macro_f1": 0.8889,
+      "pr_auc": 0.8506,
+      "roc_auc": 0.9764,
+      "fp": 28,
+      "fn": 169,
+      "tp": 362
+    }
+  ]
+}

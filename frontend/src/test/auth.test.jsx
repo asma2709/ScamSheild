@@ -2,15 +2,28 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import * as authService from "../services/authService.js";
+import * as analysisService from "../services/analysisService.js";
 import { getErrorMessage } from "../services/api.js";
 import { getToken, setToken } from "../services/tokenStorage.js";
 import { apiError, renderApp, student } from "./renderApp.jsx";
 
 vi.mock("../services/authService.js");
+vi.mock("../services/analysisService.js");
 // The layout's backend-status badge calls /health; keep it offline-safe in tests.
 vi.mock("../services/api.js", async (orig) => ({ ...(await orig()), getHealth: () => Promise.resolve({ status: "ok" }) }));
 
-beforeEach(() => vi.resetAllMocks());
+beforeEach(() => {
+  vi.resetAllMocks();
+  analysisService.getDashboardRequest.mockResolvedValue({
+    total_analyses: 0,
+    safe_opportunities: 0,
+    suspicious_opportunities: 0,
+    saved_reports: 0,
+    risk_distribution: { low: 0, medium: 0, high: 0, critical: 0 },
+    category_breakdown: [],
+    recent_analyses: [],
+  });
+});
 
 const fillLogin = async (user, email = "priya@college.edu", password = "Sturdy123") => {
   await user.type(screen.getByLabelText("Email address"), email);
