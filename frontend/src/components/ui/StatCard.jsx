@@ -4,10 +4,10 @@ import { cn } from "../../utils/cn.js";
 export default function StatCard({ label, value, icon, accent = "cyan", note, badge }) {
   const tint = {
     cyan: "text-primary bg-raised ring-1 ring-edge",
-    violet: "text-cyan-deep bg-cyan/10 ring-1 ring-cyan/20",
-    high: "text-high bg-red-50 ring-1 ring-red-200/70",
-    medium: "text-medium bg-amber-50 ring-1 ring-amber-200/70",
-    low: "text-low bg-emerald-50 ring-1 ring-emerald-200/70",
+    violet: "text-info bg-info/10 ring-1 ring-info/25",
+    high: "text-high bg-high/10 ring-1 ring-high/25",
+    medium: "text-medium bg-medium/12 ring-1 ring-medium/25",
+    low: "text-low bg-low/12 ring-1 ring-low/25",
   }[accent] ?? "text-primary bg-raised ring-1 ring-edge";
 
   return (

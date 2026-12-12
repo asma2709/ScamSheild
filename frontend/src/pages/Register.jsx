@@ -72,7 +72,7 @@ export default function Register() {
         <FormInput id="confirmPassword" label="Confirm password" type="password" icon="lock" autoComplete="new-password" value={form.confirmPassword} onChange={update("confirmPassword")} error={errors.confirmPassword} />
 
         {serverError && (
-          <div role="alert" className="flex gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
+          <div role="alert" className="flex gap-3 rounded-lg border border-high/30 bg-high/10 p-4 text-sm">
             <Icon name="alert" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-high" />
             <p className="text-ink">{serverError}</p>
           </div>

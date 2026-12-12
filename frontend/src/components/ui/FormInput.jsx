@@ -18,7 +18,7 @@ export default function FormInput({ id, label, type = "text", icon, error, hint,
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={cn(
-            "h-11 w-full rounded-lg border bg-surface px-3.5 text-ink placeholder:text-faint/75 transition-colors",
+            "h-11 w-full rounded-lg border bg-input px-3.5 text-ink placeholder:text-dim/70 transition-colors",
             "focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20",
             error ? "border-high/70" : "border-edge hover:border-edge-strong",
             icon && "pl-10", isPassword && "pr-11", inputClassName

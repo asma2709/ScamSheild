@@ -66,7 +66,7 @@ export default function Landing() {
       <section className="grid-backdrop border-b border-edge bg-gradient-to-b from-surface via-base to-base">
         <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:py-20 lg:py-24">
           <div className="inline-flex items-center gap-2 rounded-full border border-edge bg-surface px-3.5 py-1.5 text-xs font-semibold text-primary shadow-2xs">
-            <Icon name="shieldCheck" className="h-4 w-4 text-cyan-deep" />
+            <Icon name="shieldCheck" className="h-4 w-4 text-primary" />
             Student Opportunity Verification Platform
           </div>
 
@@ -108,7 +108,7 @@ export default function Landing() {
             {QUICK_METHODS.map((item) => (
               <Link key={item.method} to={`/analyze?method=${item.method}`}
                 className="arctic-card group flex items-start gap-3 rounded-xl border border-edge bg-surface p-3.5 transition-all hover:-translate-y-0.5 hover:border-edge-strong">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-raised text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-raised text-primary transition-colors group-hover:bg-primary group-hover:text-surface">
                   <Icon name={item.icon} className="h-[18px] w-[18px]" />
                 </span>
                 <div className="min-w-0">
@@ -153,7 +153,7 @@ export default function Landing() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <div key={f.title} className="arctic-card group rounded-2xl border border-edge bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-edge-strong">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-raised text-primary ring-1 ring-edge transition-colors group-hover:bg-primary group-hover:text-white">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-raised text-primary ring-1 ring-edge transition-colors group-hover:bg-primary group-hover:text-surface">
                 <Icon name={f.icon} className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-body text-base font-bold text-ink">{f.title}</h3>
@@ -173,7 +173,7 @@ export default function Landing() {
           <ol className="mt-10 grid gap-6 md:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="rounded-2xl border border-edge bg-base/45 p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary font-display text-sm font-bold text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary font-display text-sm font-bold text-surface">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 font-body text-lg font-bold text-ink">{s.title}</h3>
@@ -198,7 +198,7 @@ export default function Landing() {
           {REASONS.map((r) => (
             <div key={r.title} className="arctic-card rounded-2xl border border-edge bg-surface p-5">
               <dt className="flex items-center gap-2 font-bold text-ink">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-low">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-low/12 text-low">
                   <Icon name="check" className="h-4 w-4" />
                 </span>
                 {r.title}

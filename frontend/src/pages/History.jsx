@@ -13,7 +13,7 @@ import { usePreferences } from "../context/PreferencesContext.jsx";
 import { CATEGORIES, RISK_LEVELS, categoryIcon, categoryLabel, formatDate } from "../utils/constants.js";
 import { sampleAnalyses } from "../utils/sampleData.js";
 
-const selectCls = "h-11 rounded-lg border border-edge bg-surface px-3 text-ink focus:border-primary focus:outline-none";
+const selectCls = "h-11 rounded-lg border border-edge bg-input px-3 text-ink focus:border-primary focus:outline-none";
 const PAGE_SIZE = 5;
 
 const SORTERS = {

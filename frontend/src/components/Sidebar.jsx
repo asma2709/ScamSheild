@@ -21,7 +21,7 @@ export default function Sidebar({ open, onClose }) {
   const onLogout = async () => { await logout(); navigate("/login", { replace: true }); };
   const linkClass = ({ isActive }) => cn(
     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold transition-colors",
-    isActive ? "bg-raised text-primary shadow-[inset_3px_0_0_var(--color-primary)]" : "text-dim hover:bg-raised/70 hover:text-ink"
+    isActive ? "bg-sidebar-active text-ink shadow-[inset_3px_0_0_var(--color-primary)]" : "text-ink/80 hover:bg-sidebar-active/60 hover:text-ink"
   );
 
   return (
@@ -29,7 +29,7 @@ export default function Sidebar({ open, onClose }) {
       <div onClick={onClose} aria-hidden="true"
         className={cn("fixed inset-0 z-40 bg-ink/25 backdrop-blur-xs transition-opacity lg:hidden", open ? "opacity-100" : "pointer-events-none opacity-0")} />
       <aside id="app-sidebar"
-        className={cn("fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-edge bg-surface transition-transform duration-200 lg:translate-x-0",
+        className={cn("fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-edge bg-sidebar transition-transform duration-200 lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full")}>
         <div className="flex h-16 items-center justify-between border-b border-edge px-5">
           <Logo to="/dashboard" />
@@ -50,7 +50,7 @@ export default function Sidebar({ open, onClose }) {
         </nav>
         <div className="border-t border-edge p-3">
           <button onClick={onLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold text-dim transition-colors hover:bg-raised hover:text-ink">
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold text-ink/80 transition-colors hover:bg-sidebar-active/70 hover:text-ink">
             <Icon name="logout" className="h-5 w-5" />{t("nav_logout")}
           </button>
         </div>

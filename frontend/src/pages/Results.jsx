@@ -10,12 +10,12 @@ import { notConnected, useToast } from "../context/ToastContext.jsx";
 import { usePreferences } from "../context/PreferencesContext.jsx";
 import { useReadAloud } from "../hooks/useVoiceAssistant.js";
 
-const RISK_COLOR = { high: "#DC2626", medium: "#D97706", low: "#16A34A" };
+const RISK_COLOR = { high: "#B85C50", medium: "#C28B42", low: "#527A60" };
 const VERIFY = {
-  verified: { label: "Verified", cls: "text-emerald-700 bg-emerald-50 border border-emerald-200", icon: "check" },
+  verified: { label: "Verified", cls: "text-low bg-low/12 border border-low/30", icon: "check" },
   unverified: { label: "Not checked yet", cls: "text-dim bg-raised border border-edge", icon: "clock" },
-  not_found: { label: "Not found", cls: "text-amber-800 bg-amber-50 border border-amber-200", icon: "alert" },
-  failed: { label: "Failed", cls: "text-high bg-red-50 border border-red-200", icon: "x" },
+  not_found: { label: "Not found", cls: "text-medium bg-medium/12 border border-medium/30", icon: "alert" },
+  failed: { label: "Failed", cls: "text-high bg-high/10 border border-high/30", icon: "x" },
 };
 
 function ScoreRing({ score, level }) {
@@ -23,7 +23,7 @@ function ScoreRing({ score, level }) {
   return (
     <div className="relative h-36 w-36 shrink-0">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r="52" fill="none" stroke="#EAF3FF" strokeWidth="10" />
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#EDE5D8" strokeWidth="10" />
         <circle cx="60" cy="60" r="52" fill="none" stroke={RISK_COLOR[level]} strokeWidth="10" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} />
       </svg>
@@ -122,7 +122,7 @@ export default function Results() {
             <p className="mt-3 text-xs font-medium text-dim">Model confidence</p>
             <div className="mt-1.5 flex items-center gap-2">
               <div className="h-2 flex-1 rounded-full bg-surface ring-1 ring-edge">
-                <div className="h-2 rounded-full bg-gradient-to-r from-primary to-cyan" style={{ width: `${r.modelConfidence}%` }} />
+                <div className="h-2 rounded-full bg-gradient-to-r from-primary to-info" style={{ width: `${r.modelConfidence}%` }} />
               </div>
               <span className="text-sm font-bold text-ink tabular-nums">{r.modelConfidence}%</span>
             </div>
@@ -147,7 +147,7 @@ export default function Results() {
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-edge bg-base/70 px-3 py-2">
             <label htmlFor="results-voice-lang" className="sr-only">Voice language</label>
             <select id="results-voice-lang" value={language} onChange={(e) => { speech.stop(); setLanguage(e.target.value); }}
-              className="h-9 rounded-lg border border-edge bg-surface px-2.5 text-xs font-semibold text-ink focus:border-primary focus:outline-none">
+              className="h-9 rounded-lg border border-edge bg-input px-2.5 text-xs font-semibold text-ink focus:border-primary focus:outline-none">
               {LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
             </select>
 

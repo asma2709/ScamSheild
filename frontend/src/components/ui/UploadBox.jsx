@@ -85,7 +85,7 @@ export default function UploadBox({ accept, types, maxSizeMB = 10, icon = "uploa
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files?.[0]); }}
         className={cn("flex flex-col items-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-all",
-          dragging ? "border-primary bg-raised/80 scale-[0.995]" : error ? "border-high/60 bg-red-50/40" : "border-edge-strong bg-base/60 hover:border-primary/60 hover:bg-raised/40")}
+          dragging ? "border-primary bg-raised/80 scale-[0.995]" : error ? "border-high/60 bg-high/5" : "border-edge-strong bg-input hover:border-primary/60 hover:bg-raised/40")}
       >
         <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface text-primary shadow-xs ring-1 ring-edge">
           <Icon name={icon} className="h-6 w-6" />

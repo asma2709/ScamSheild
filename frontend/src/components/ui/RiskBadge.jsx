@@ -1,9 +1,9 @@
 import { cn } from "../../utils/cn.js";
 
 const STYLES = {
-  high: { label: "High risk", cls: "bg-red-50 text-red-700 border-red-200", dot: "bg-high" },
-  medium: { label: "Medium risk", cls: "bg-amber-50 text-amber-800 border-amber-200", dot: "bg-medium" },
-  low: { label: "Low risk", cls: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-low" },
+  high: { label: "High risk", cls: "bg-high/10 text-high border-high/35", dot: "bg-high" },
+  medium: { label: "Medium risk", cls: "bg-medium/12 text-medium border-medium/35", dot: "bg-medium" },
+  low: { label: "Low risk", cls: "bg-low/12 text-low border-low/35", dot: "bg-low" },
 };
 
 export default function RiskBadge({ level, size = "sm", className }) {

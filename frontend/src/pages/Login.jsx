@@ -70,13 +70,13 @@ export default function Login() {
           </button>
         </div>
         {justRegistered && !serverError && (
-          <div role="status" className="flex gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm">
+          <div role="status" className="flex gap-3 rounded-lg border border-low/30 bg-low/10 p-4 text-sm">
             <Icon name="check" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-low" />
             <p className="text-ink">Account created. Log in to continue.</p>
           </div>
         )}
         {serverError && (
-          <div role="alert" className="flex gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm">
+          <div role="alert" className="flex gap-3 rounded-lg border border-high/30 bg-high/10 p-4 text-sm">
             <Icon name="alert" className="mt-0.5 h-[18px] w-[18px] shrink-0 text-high" />
             <p className="text-ink">{serverError}</p>
           </div>

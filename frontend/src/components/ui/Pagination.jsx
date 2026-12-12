@@ -21,7 +21,7 @@ export default function Pagination({ page, totalPages, totalItems, pageSize, onP
         {pages.map((p) => (
           <button key={p} type="button" onClick={() => onPageChange(p)} aria-current={p === page ? "page" : undefined}
             className={cn("h-9 min-w-9 rounded-lg px-2.5 text-sm font-semibold tabular-nums transition-colors",
-              p === page ? "bg-primary text-white shadow-xs" : "border border-edge bg-surface text-dim hover:bg-raised hover:text-ink")}>
+              p === page ? "bg-primary text-surface shadow-xs" : "border border-edge bg-surface text-dim hover:bg-raised hover:text-ink")}>
             {p}
           </button>
         ))}

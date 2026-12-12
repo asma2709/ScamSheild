@@ -9,13 +9,13 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { CATEGORIES, categoryIcon, categoryLabel, formatDate } from "../utils/constants.js";
 import { sampleAnalyses, sampleSavedReports } from "../utils/sampleData.js";
 
-const RISK_COLORS = { high: "#DC2626", medium: "#D97706", low: "#16A34A" };
+const RISK_COLORS = { high: "#B85C50", medium: "#C28B42", low: "#527A60" };
 const TOOLTIP_STYLE = {
-  background: "#FFFFFF",
-  border: "1px solid #DCEBFA",
+  background: "#FFFCF7",
+  border: "1px solid #E4D9CA",
   borderRadius: 10,
-  color: "#172B4D",
-  boxShadow: "0 8px 24px -12px rgba(23,43,77,0.18)",
+  color: "#302820",
+  boxShadow: "0 8px 24px -12px rgba(48,40,32,0.16)",
 };
 
 export default function Dashboard() {
@@ -81,18 +81,18 @@ export default function Dashboard() {
           <div className="mt-4 h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={categoryData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#DCEBFA" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: "#64748B", fontSize: 12 }} axisLine={{ stroke: "#DCEBFA" }} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fill: "#64748B", fontSize: 12 }} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "#EAF3FF" }} />
-                <Bar dataKey="total" name="Total checked" fill="#2563EB" radius={[6, 6, 0, 0]} barSize={26} />
-                <Bar dataKey="flagged" name="Flagged" fill="#06B6D4" radius={[6, 6, 0, 0]} barSize={26} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4D9CA" vertical={false} />
+                <XAxis dataKey="name" tick={{ fill: "#766B5F", fontSize: 12 }} axisLine={{ stroke: "#E4D9CA" }} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fill: "#766B5F", fontSize: 12 }} axisLine={false} tickLine={false} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "#F1EBE1" }} />
+                <Bar dataKey="total" name="Total checked" fill="#A47745" radius={[6, 6, 0, 0]} barSize={26} />
+                <Bar dataKey="flagged" name="Flagged" fill="#66849A" radius={[6, 6, 0, 0]} barSize={26} />
               </BarChart>
             </ResponsiveContainer>
           </div>
           <div className="mt-3 flex flex-wrap gap-5 text-xs font-medium text-dim">
             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-primary" />Total checked</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-cyan" />Flagged (medium/high)</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-info" />Flagged (medium/high)</span>
           </div>
         </section>
 
@@ -111,7 +111,7 @@ export default function Dashboard() {
                   <Pie data={distribution} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="88%" paddingAngle={3} stroke="none">
                     {distribution.map((d) => <Cell key={d.key} fill={RISK_COLORS[d.key]} />)}
                   </Pie>
-                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={{ color: "#172B4D" }} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={{ color: "#302820" }} />
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
@@ -191,7 +191,7 @@ export default function Dashboard() {
 
       {/* Quick actions */}
       <section className="arctic-card flex flex-col items-start gap-4 rounded-2xl border border-edge-strong bg-gradient-to-r from-surface via-raised to-surface p-6 sm:flex-row sm:items-center">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-cyan text-white shadow-xs">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-surface shadow-xs">
           <Icon name="shieldCheck" className="h-6 w-6" />
         </span>
         <div className="flex-1">

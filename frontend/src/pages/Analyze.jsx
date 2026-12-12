@@ -134,7 +134,7 @@ export default function Analyze() {
                   <label htmlFor="opp-text" className="sr-only">Opportunity description</label>
                   <textarea id="opp-text" rows={9} maxLength={MAX_CHARS} value={text} onChange={(e) => { setText(e.target.value); setError(""); }}
                     placeholder="Paste the full message, job post, or email here. Include the company name, contact details, any fees, and deadlines."
-                    className="w-full resize-y rounded-xl border border-edge bg-surface p-4 leading-relaxed text-ink placeholder:text-faint/75 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" />
+                    className="w-full resize-y rounded-xl border border-edge bg-input p-4 leading-relaxed text-ink placeholder:text-dim/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" />
                   <div className="mt-1.5 flex items-center justify-between text-xs text-dim">
                     <span>Minimum {MIN_CHARS} characters</span>
                     <span className="tabular-nums">{text.length.toLocaleString()} / {MAX_CHARS.toLocaleString()}</span>
@@ -172,7 +172,7 @@ export default function Analyze() {
                   <p className="text-xs text-dim">{t("analyze_ocr_note")}</p>
                   <textarea id="ocr-review" rows={5} value={extractedText} onChange={(e) => setExtractedText(e.target.value)}
                     placeholder="Extracted text from your screenshot or PDF will appear here once backend OCR is connected. You can also type or edit text manually now."
-                    className="w-full resize-y rounded-lg border border-edge bg-surface p-3 text-sm text-ink placeholder:text-faint/75 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" />
+                    className="w-full resize-y rounded-lg border border-edge bg-input p-3 text-sm text-ink placeholder:text-dim/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" />
                   {extractedText && (
                     <div className="flex justify-end">
                       <button type="button" onClick={() => setExtractedText("")} className="text-xs font-semibold text-dim hover:text-ink">
@@ -185,7 +185,7 @@ export default function Analyze() {
             </div>
 
             {error && (
-              <p role="alert" className="mt-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-high">
+              <p role="alert" className="mt-4 flex items-center gap-2 rounded-lg border border-high/30 bg-high/10 px-3.5 py-2.5 text-sm font-medium text-high">
                 <Icon name="alert" className="h-4 w-4 shrink-0" />{error}
               </p>
             )}
@@ -216,7 +216,7 @@ export default function Analyze() {
               <Icon name="globe" className="h-[18px] w-[18px] text-primary" />{t("analyze_lang_label")}
             </label>
             <select id="lang" value={language} onChange={(e) => setLanguage(e.target.value)}
-              className="mt-3 h-11 w-full rounded-lg border border-edge bg-surface px-3 text-ink focus:border-primary focus:outline-none">
+              className="mt-3 h-11 w-full rounded-lg border border-edge bg-input px-3 text-ink focus:border-primary focus:outline-none">
               {LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
             </select>
             <p className="mt-2 text-xs text-dim">{t("analyze_lang_hint")}</p>
@@ -226,11 +226,11 @@ export default function Analyze() {
           <section className="arctic-card rounded-2xl border border-edge bg-surface p-5" aria-labelledby="voice-title">
             <div className="flex items-center justify-between gap-2">
               <h3 id="voice-title" className="flex items-center gap-2 font-body text-base font-bold text-ink">
-                <Icon name="mic" className="h-[18px] w-[18px] text-cyan-deep" />{t("analyze_voice_title")}
+                <Icon name="mic" className="h-[18px] w-[18px] text-primary" />{t("analyze_voice_title")}
               </h3>
               {voice.listening && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-raised px-2.5 py-0.5 text-xs font-semibold text-primary">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-cyan" aria-hidden="true" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
                   Listening
                 </span>
               )}
@@ -259,7 +259,7 @@ export default function Analyze() {
                 </div>
 
                 {voice.error && (
-                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-high">
+                  <p role="alert" className="rounded-lg border border-high/30 bg-high/10 px-3 py-2 text-xs text-high">
                     {voice.error}
                   </p>
                 )}

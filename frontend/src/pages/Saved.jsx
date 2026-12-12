@@ -15,7 +15,7 @@ import { useToast } from "../context/ToastContext.jsx";
 import { usePreferences } from "../context/PreferencesContext.jsx";
 
 const PAGE_SIZE = 6;
-const selectCls = "h-11 rounded-lg border border-edge bg-surface px-3 text-ink focus:border-primary focus:outline-none";
+const selectCls = "h-11 rounded-lg border border-edge bg-input px-3 text-ink focus:border-primary focus:outline-none";
 
 const SORTERS = {
   newest: (a, b) => b.savedOn.localeCompare(a.savedOn),
