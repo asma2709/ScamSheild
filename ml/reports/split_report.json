@@ -1,0 +1,35 @@
+{
+  "random_seed": 42,
+  "target_split": "80:20",
+  "method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) grouped by description_fingerprint",
+  "stratification_basis": "opportunity_type + label",
+  "total_records": 15528,
+  "train": {
+    "total": 12422,
+    "pct_of_dataset": 80.0,
+    "legitimate_count": 11891,
+    "fraudulent_count": 531,
+    "fraudulent_pct": 4.27,
+    "job_count": 12000,
+    "internship_count": 422,
+    "internship_fraudulent_count": 9
+  },
+  "test": {
+    "total": 3106,
+    "pct_of_dataset": 20.0,
+    "legitimate_count": 2973,
+    "fraudulent_count": 133,
+    "fraudulent_pct": 4.28,
+    "job_count": 3001,
+    "internship_count": 105,
+    "internship_fraudulent_count": 2
+  },
+  "leakage_checks": {
+    "overlapping_record_ids": 0,
+    "overlapping_description_fingerprints": 0,
+    "leakage_free": true
+  },
+  "limitations": [
+    "Fraudulent Internship samples are scarce in EMSCAD (11 total; 2 in test set). Evaluate internship slice carefully in Phase 6."
+  ]
+}

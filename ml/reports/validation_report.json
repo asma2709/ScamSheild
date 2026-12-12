@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "total_records": 15528,
+  "error_count": 0,
+  "warning_count": 7,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "CLASS_IMBALANCE",
+      "message": "Severe class imbalance detected: minority class represents 4.28% of records.",
+      "count": 664
+    },
+    {
+      "code": "SHARED_DESCRIPTIONS",
+      "message": "998 records share an identical description with another title; group-aware splitting is required to avoid leakage.",
+      "count": 998
+    },
+    {
+      "code": "HIGH_MISSING_RATE",
+      "message": "Optional column 'company_name' is empty in 100.00% of records (15528/15528).",
+      "count": 15528
+    },
+    {
+      "code": "HIGH_MISSING_RATE",
+      "message": "Optional column 'salary_or_stipend' is empty in 82.93% of records (12877/15528).",
+      "count": 12877
+    },
+    {
+      "code": "HIGH_MISSING_RATE",
+      "message": "Optional column 'application_url' is empty in 99.95% of records (15520/15528).",
+      "count": 15520
+    },
+    {
+      "code": "HIGH_MISSING_RATE",
+      "message": "Optional column 'recruiter_email' is empty in 99.99% of records (15526/15528).",
+      "count": 15526
+    },
+    {
+      "code": "LOW_INTERNSHIP_FRAUD_SAMPLES",
+      "message": "Only 11 fraudulent Internship records are available; internship-specific fraud coverage is limited.",
+      "count": 11
+    }
+  ],
+  "summary": {
+    "class_counts": {
+      "0": 14864,
+      "1": 664
+    },
+    "opportunity_type_counts": {
+      "Job": 15001,
+      "Internship": 527
+    },
+    "sources": {
+      "EMSCAD": 15528
+    },
+    "missing_summary": {
+      "record_id": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "opportunity_type": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "title": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "company_name": {
+        "missing_count": 15528,
+        "missing_pct": 100.0
+      },
+      "description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "requirements": {
+        "missing_count": 2193,
+        "missing_pct": 14.12
+      },
+      "location": {
+        "missing_count": 333,
+        "missing_pct": 2.14
+      },
+      "salary_or_stipend": {
+        "missing_count": 12877,
+        "missing_pct": 82.93
+      },
+      "application_url": {
+        "missing_count": 15520,
+        "missing_pct": 99.95
+      },
+      "recruiter_email": {
+        "missing_count": 15526,
+        "missing_pct": 99.99
+      },
+      "contact_information": {
+        "missing_count": 10324,
+        "missing_pct": 66.49
+      },
+      "is_remote": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "source_dataset": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "source_url": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "label": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "label_source": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "label_confidence": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "company_profile": {
+        "missing_count": 3024,
+        "missing_pct": 19.47
+      },
+      "benefits": {
+        "missing_count": 6447,
+        "missing_pct": 41.52
+      },
+      "employment_type": {
+        "missing_count": 3130,
+        "missing_pct": 20.16
+      },
+      "required_experience": {
+        "missing_count": 5718,
+        "missing_pct": 36.82
+      },
+      "required_education": {
+        "missing_count": 7212,
+        "missing_pct": 46.45
+      },
+      "industry": {
+        "missing_count": 4379,
+        "missing_pct": 28.2
+      },
+      "function": {
+        "missing_count": 5235,
+        "missing_pct": 33.71
+      },
+      "has_company_logo": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "has_questions": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "extracted_urls": {
+        "missing_count": 15520,
+        "missing_pct": 99.95
+      },
+      "extracted_emails": {
+        "missing_count": 15526,
+        "missing_pct": 99.99
+      },
+      "cleaned_title": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "cleaned_description": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "cleaned_requirements": {
+        "missing_count": 2193,
+        "missing_pct": 14.12
+      },
+      "combined_text": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "description_fingerprint": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    }
+  }
+}

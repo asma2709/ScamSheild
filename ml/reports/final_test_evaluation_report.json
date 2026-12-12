@@ -1,0 +1,110 @@
+{
+  "evaluated_at": "2026-12-12T04:16:40.468874+00:00",
+  "test_file": "test.csv",
+  "test_rows": 3106,
+  "model_path": "best_model.joblib",
+  "selected_model": "linear_svm",
+  "model_version": "phase7-linear_svm-v1",
+  "retrained_or_tuned_on_test": false,
+  "overall_test_metrics": {
+    "support_total": 3106,
+    "support_legitimate": 2973,
+    "support_fraudulent": 133,
+    "accuracy": 0.9881,
+    "precision": 0.9068,
+    "recall": 0.8045,
+    "f1_score": 0.8526,
+    "macro_f1": 0.9232,
+    "pr_auc": 0.8882,
+    "roc_auc": 0.9836,
+    "confusion_matrix": {
+      "labels": [
+        "legitimate (0)",
+        "fraudulent (1)"
+      ],
+      "matrix": [
+        [
+          2962,
+          11
+        ],
+        [
+          26,
+          107
+        ]
+      ],
+      "tn": 2962,
+      "fp": 11,
+      "fn": 26,
+      "tp": 107
+    }
+  },
+  "by_opportunity_type": {
+    "Job": {
+      "support_total": 3001,
+      "support_legitimate": 2870,
+      "support_fraudulent": 131,
+      "accuracy": 0.9877,
+      "precision": 0.9052,
+      "recall": 0.8015,
+      "f1_score": 0.8502,
+      "macro_f1": 0.9219,
+      "pr_auc": 0.8868,
+      "roc_auc": 0.9832,
+      "confusion_matrix": {
+        "labels": [
+          "legitimate (0)",
+          "fraudulent (1)"
+        ],
+        "matrix": [
+          [
+            2859,
+            11
+          ],
+          [
+            26,
+            105
+          ]
+        ],
+        "tn": 2859,
+        "fp": 11,
+        "fn": 26,
+        "tp": 105
+      }
+    },
+    "Internship": {
+      "support_total": 105,
+      "support_legitimate": 103,
+      "support_fraudulent": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "macro_f1": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "legitimate (0)",
+          "fraudulent (1)"
+        ],
+        "matrix": [
+          [
+            103,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "tn": 103,
+        "fp": 0,
+        "fn": 0,
+        "tp": 2
+      }
+    }
+  },
+  "limitations": [
+    "test.csv contains only 2 fraudulent Internship records out of 105 total Internships, so Internship recall/F1 has very high variance and cannot robustly measure real-world student internship scams."
+  ]
+}

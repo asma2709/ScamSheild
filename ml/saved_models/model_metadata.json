@@ -1,0 +1,85 @@
+{
+  "best_model": "linear_svm",
+  "model_version": "phase7-linear_svm-v1",
+  "trained_on": "train_enriched.csv",
+  "training_rows": 12422,
+  "text_column": "combined_text",
+  "meta_columns": [
+    "has_fee_phrase",
+    "has_urgency_phrase",
+    "has_anonymized_contact",
+    "word_count",
+    "is_internship"
+  ],
+  "saved_artifacts": {
+    "logistic_regression": "logistic_regression.joblib",
+    "linear_svm": "linear_svm.joblib",
+    "best_model": "best_model.joblib"
+  },
+  "cv_summary": {
+    "logistic_regression": {
+      "support_total": 12422,
+      "support_legitimate": 11891,
+      "support_fraudulent": 531,
+      "accuracy": 0.9715,
+      "precision": 0.6364,
+      "recall": 0.7778,
+      "f1_score": 0.7,
+      "macro_f1": 0.8425,
+      "pr_auc": 0.8105,
+      "roc_auc": 0.9745,
+      "confusion_matrix": {
+        "labels": [
+          "legitimate (0)",
+          "fraudulent (1)"
+        ],
+        "matrix": [
+          [
+            11655,
+            236
+          ],
+          [
+            118,
+            413
+          ]
+        ],
+        "tn": 11655,
+        "fp": 236,
+        "fn": 118,
+        "tp": 413
+      }
+    },
+    "linear_svm": {
+      "support_total": 12422,
+      "support_legitimate": 11891,
+      "support_fraudulent": 531,
+      "accuracy": 0.9841,
+      "precision": 0.8957,
+      "recall": 0.7119,
+      "f1_score": 0.7933,
+      "macro_f1": 0.8925,
+      "pr_auc": 0.8499,
+      "roc_auc": 0.9765,
+      "confusion_matrix": {
+        "labels": [
+          "legitimate (0)",
+          "fraudulent (1)"
+        ],
+        "matrix": [
+          [
+            11847,
+            44
+          ],
+          [
+            153,
+            378
+          ]
+        ],
+        "tn": 11847,
+        "fp": 44,
+        "fn": 153,
+        "tp": 378
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_dataset": "EMSCAD",
+  "source_url": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction",
+  "raw_record_count": 17880,
+  "removed_excluded_hackathon": 0,
+  "removed_invalid_label": 0,
+  "removed_empty_description": 2,
+  "removed_conflicting_label_duplicates": 0,
+  "removed_duplicate_records": 2350,
+  "invalid_urls_cleared": 1,
+  "html_entities_or_tags_cleaned": 7643,
+  "final_record_count": 15528,
+  "unique_description_fingerprints": 14530,
+  "shared_description_across_distinct_titles": 998
+}

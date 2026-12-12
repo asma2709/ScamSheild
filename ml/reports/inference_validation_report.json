@@ -1,0 +1,64 @@
+{
+  "validated_at": "2026-12-12T04:16:43.712788+00:00",
+  "model_path": "best_model.joblib",
+  "sample_count": 3,
+  "results": [
+    {
+      "case_id": "sample_legit_job",
+      "title": "Software Engineer - Backend",
+      "opportunity_type": "Job",
+      "prediction": 0,
+      "prediction_label": "Legitimate",
+      "decision_score": -0.7363,
+      "fraud_probability": 0.3238,
+      "risk_score": 32.38,
+      "risk_level": "Low",
+      "signals": {
+        "has_fee_phrase": 0,
+        "has_urgency_phrase": 0,
+        "has_anonymized_contact": 0,
+        "word_count": 51,
+        "text_length_bucket": "medium",
+        "is_internship": 0
+      }
+    },
+    {
+      "case_id": "sample_scam_internship",
+      "title": "Data Analyst Intern - Immediate Joining",
+      "opportunity_type": "Internship",
+      "prediction": 0,
+      "prediction_label": "Legitimate",
+      "decision_score": -0.1733,
+      "fraud_probability": 0.4568,
+      "risk_score": 45.68,
+      "risk_level": "Medium",
+      "signals": {
+        "has_fee_phrase": 1,
+        "has_urgency_phrase": 1,
+        "has_anonymized_contact": 0,
+        "word_count": 39,
+        "text_length_bucket": "short",
+        "is_internship": 1
+      }
+    },
+    {
+      "case_id": "sample_scam_job",
+      "title": "Work From Home Data Entry Executive",
+      "opportunity_type": "Job",
+      "prediction": 1,
+      "prediction_label": "Fraudulent",
+      "decision_score": 0.2809,
+      "fraud_probability": 0.5698,
+      "risk_score": 56.98,
+      "risk_level": "Medium",
+      "signals": {
+        "has_fee_phrase": 1,
+        "has_urgency_phrase": 1,
+        "has_anonymized_contact": 0,
+        "word_count": 40,
+        "text_length_bucket": "short",
+        "is_internship": 0
+      }
+    }
+  ]
+}

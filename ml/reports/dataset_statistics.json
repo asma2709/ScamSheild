@@ -1,0 +1,205 @@
+{
+  "total_records": 15528,
+  "legitimate_count": 14864,
+  "fraudulent_count": 664,
+  "legitimate_pct": 95.72,
+  "fraudulent_pct": 4.28,
+  "class_imbalance_ratio_legit_to_fraud": 22.39,
+  "opportunity_type_distribution": {
+    "Job": 15001,
+    "Internship": 527
+  },
+  "opportunity_type_by_class": {
+    "Internship": {
+      "legitimate": 516,
+      "fraudulent": 11,
+      "total": 527
+    },
+    "Job": {
+      "legitimate": 14348,
+      "fraudulent": 653,
+      "total": 15001
+    }
+  },
+  "missing_values_summary": {
+    "record_id": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "opportunity_type": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "title": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "company_name": {
+      "missing_count": 15528,
+      "missing_pct": 100.0
+    },
+    "description": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "requirements": {
+      "missing_count": 2193,
+      "missing_pct": 14.12
+    },
+    "location": {
+      "missing_count": 333,
+      "missing_pct": 2.14
+    },
+    "salary_or_stipend": {
+      "missing_count": 12877,
+      "missing_pct": 82.93
+    },
+    "application_url": {
+      "missing_count": 15520,
+      "missing_pct": 99.95
+    },
+    "recruiter_email": {
+      "missing_count": 15526,
+      "missing_pct": 99.99
+    },
+    "contact_information": {
+      "missing_count": 10324,
+      "missing_pct": 66.49
+    },
+    "is_remote": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "source_dataset": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "source_url": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "label": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "label_source": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "label_confidence": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "company_profile": {
+      "missing_count": 3024,
+      "missing_pct": 19.47
+    },
+    "benefits": {
+      "missing_count": 6447,
+      "missing_pct": 41.52
+    },
+    "employment_type": {
+      "missing_count": 3130,
+      "missing_pct": 20.16
+    },
+    "required_experience": {
+      "missing_count": 5718,
+      "missing_pct": 36.82
+    },
+    "required_education": {
+      "missing_count": 7212,
+      "missing_pct": 46.45
+    },
+    "industry": {
+      "missing_count": 4379,
+      "missing_pct": 28.2
+    },
+    "function": {
+      "missing_count": 5235,
+      "missing_pct": 33.71
+    },
+    "has_company_logo": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "has_questions": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "extracted_urls": {
+      "missing_count": 15520,
+      "missing_pct": 99.95
+    },
+    "extracted_emails": {
+      "missing_count": 15526,
+      "missing_pct": 99.99
+    },
+    "cleaned_title": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "cleaned_description": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "cleaned_requirements": {
+      "missing_count": 2193,
+      "missing_pct": 14.12
+    },
+    "combined_text": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "description_fingerprint": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "duplicate_summary": {
+    "duplicate_records_removed_during_cleaning": 2350,
+    "conflicting_label_duplicates_removed": 0,
+    "remaining_duplicate_title_description_pairs": 0,
+    "unique_description_fingerprints": 14530,
+    "shared_descriptions_across_distinct_titles": 998
+  },
+  "source_distribution": {
+    "EMSCAD": 15528
+  },
+  "description_word_length_stats": {
+    "legitimate": {
+      "min_words": 1,
+      "median_words": 154.0,
+      "mean_words": 179.48,
+      "p95_words": 406.0,
+      "max_words": 2136
+    },
+    "fraudulent": {
+      "min_words": 2,
+      "median_words": 119.5,
+      "mean_words": 165.72,
+      "p95_words": 459.1000000000006,
+      "max_words": 1192
+    }
+  },
+  "cleaning_audit": {
+    "source_dataset": "EMSCAD",
+    "source_url": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction",
+    "raw_record_count": 17880,
+    "removed_excluded_hackathon": 0,
+    "removed_invalid_label": 0,
+    "removed_empty_description": 2,
+    "removed_conflicting_label_duplicates": 0,
+    "removed_duplicate_records": 2350,
+    "invalid_urls_cleared": 1,
+    "html_entities_or_tags_cleaned": 7643,
+    "final_record_count": 15528,
+    "unique_description_fingerprints": 14530,
+    "shared_description_across_distinct_titles": 998
+  },
+  "generated_charts": [
+    "class_distribution.png",
+    "opportunity_type_distribution.png",
+    "missing_values_summary.png",
+    "description_length_distribution.png"
+  ]
+}

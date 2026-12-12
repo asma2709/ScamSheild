@@ -1,0 +1,44 @@
+{
+  "source_file": "train.csv",
+  "output_file": "train_enriched.csv",
+  "synthetic_records_added": 0,
+  "test_data_used": false,
+  "before": {
+    "total_rows": 12422,
+    "legitimate_count": 11891,
+    "fraudulent_count": 531,
+    "job_count": 12000,
+    "internship_count": 422,
+    "internship_fraudulent_count": 9
+  },
+  "after": {
+    "total_rows": 12422,
+    "legitimate_count": 11891,
+    "fraudulent_count": 531,
+    "job_count": 12000,
+    "internship_count": 422,
+    "internship_fraudulent_count": 9
+  },
+  "row_count_preserved": true,
+  "labels_preserved": true,
+  "provenance_preserved": true,
+  "added_features": [
+    "has_fee_phrase",
+    "has_urgency_phrase",
+    "has_anonymized_contact",
+    "word_count",
+    "text_length_bucket",
+    "is_internship"
+  ],
+  "feature_summary": {
+    "has_fee_phrase_count": 54,
+    "has_urgency_phrase_count": 808,
+    "has_anonymized_contact_count": 4250,
+    "is_internship_count": 422,
+    "text_length_bucket_counts": {
+      "long": 10385,
+      "medium": 1918,
+      "short": 119
+    }
+  }
+}

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ScamShield AI – Premium Arctic AI design tokens */
+@theme {
+  --color-base: #F4F9FF;
+  --color-surface: #FFFFFF;
+  --color-raised: #EAF3FF;
+  --color-edge: #DCEBFA;
+  --color-edge-strong: #BFDBFE;
+  --color-ink: #172B4D;
+  --color-dim: #64748B;
+  --color-faint: #64748B;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-cyan: #06B6D4;
+  --color-cyan-deep: #0891B2;
+  --color-violet: #2563EB;
+  --color-high: #DC2626;
+  --color-medium: #D97706;
+  --color-low: #16A34A;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+html { color-scheme: light; background: var(--color-base); color: var(--color-ink); scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgb(37 99 235 / 0.16); color: var(--color-ink); }
+
+/* Subtle Arctic scan-grid behind hero areas */
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgb(37 99 235 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(6 182 212 / 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Layered SaaS card elevations */
+.arctic-card {
+  box-shadow:
+    0 1px 2px rgb(23 43 77 / 0.04),
+    0 8px 24px -12px rgb(37 99 235 / 0.10);
+}
+.arctic-card-lg {
+  box-shadow:
+    0 2px 4px rgb(23 43 77 / 0.04),
+    0 20px 44px -16px rgb(37 99 235 / 0.16);
+}
+
+/* Suspicious text highlights */
+.flag-mark {
+  background: rgb(220 38 38 / 0.10);
+  border-bottom: 2px solid var(--color-high);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.05em 0.28em;
+  border-radius: 4px;
+  color: #991B1B;
+  font-weight: 600;
+}
+.flag-mark.medium {
+  background: rgb(217 119 6 / 0.12);
+  border-bottom-color: var(--color-medium);
+  color: #92400E;
+}
+
+/* Subtle SaaS micro-interactions */
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 0.2s ease-out; }
+
+@keyframes page-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-enter 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+  .lg\:pl-64 { padding-left: 0 !important; }
+  body { background: #FFFFFF !important; color: #172B4D !important; }
+  .arctic-card, .arctic-card-lg { box-shadow: none !important; border-color: #CBD5E1 !important; }
+}

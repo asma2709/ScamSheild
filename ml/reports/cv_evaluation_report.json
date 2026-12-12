@@ -1,0 +1,318 @@
+{
+  "generated_at": "2026-12-12T04:11:24.812974+00:00",
+  "training_file": "train_enriched.csv",
+  "training_rows": 12422,
+  "test_data_used": false,
+  "n_splits": 5,
+  "best_model": "linear_svm",
+  "saved_artifacts": {
+    "logistic_regression": "logistic_regression.joblib",
+    "linear_svm": "linear_svm.joblib",
+    "best_model": "best_model.joblib"
+  },
+  "models": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "stratification_basis": "opportunity_type + label",
+      "n_splits": 5,
+      "overall_oof": {
+        "support_total": 12422,
+        "support_legitimate": 11891,
+        "support_fraudulent": 531,
+        "accuracy": 0.9715,
+        "precision": 0.6364,
+        "recall": 0.7778,
+        "f1_score": 0.7,
+        "macro_f1": 0.8425,
+        "pr_auc": 0.8105,
+        "roc_auc": 0.9745,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "fraudulent (1)"
+          ],
+          "matrix": [
+            [
+              11655,
+              236
+            ],
+            [
+              118,
+              413
+            ]
+          ],
+          "tn": 11655,
+          "fp": 236,
+          "fn": 118,
+          "tp": 413
+        }
+      },
+      "by_opportunity_type": {
+        "Job": {
+          "support_total": 12000,
+          "support_legitimate": 11478,
+          "support_fraudulent": 522,
+          "accuracy": 0.9709,
+          "precision": 0.6345,
+          "recall": 0.7816,
+          "f1_score": 0.7004,
+          "macro_f1": 0.8426,
+          "pr_auc": 0.8129,
+          "roc_auc": 0.9745,
+          "confusion_matrix": {
+            "labels": [
+              "legitimate (0)",
+              "fraudulent (1)"
+            ],
+            "matrix": [
+              [
+                11243,
+                235
+              ],
+              [
+                114,
+                408
+              ]
+            ],
+            "tn": 11243,
+            "fp": 235,
+            "fn": 114,
+            "tp": 408
+          }
+        },
+        "Internship": {
+          "support_total": 422,
+          "support_legitimate": 413,
+          "support_fraudulent": 9,
+          "accuracy": 0.9882,
+          "precision": 0.8333,
+          "recall": 0.5556,
+          "f1_score": 0.6667,
+          "macro_f1": 0.8303,
+          "pr_auc": 0.7606,
+          "roc_auc": 0.9731,
+          "confusion_matrix": {
+            "labels": [
+              "legitimate (0)",
+              "fraudulent (1)"
+            ],
+            "matrix": [
+              [
+                412,
+                1
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "tn": 412,
+            "fp": 1,
+            "fn": 4,
+            "tp": 5
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 9950,
+          "val_rows": 2472,
+          "f1_score": 0.7368,
+          "macro_f1": 0.8621,
+          "pr_auc": 0.8252,
+          "roc_auc": 0.967
+        },
+        {
+          "fold": 2,
+          "train_rows": 9902,
+          "val_rows": 2520,
+          "f1_score": 0.6494,
+          "macro_f1": 0.8163,
+          "pr_auc": 0.7796,
+          "roc_auc": 0.9727
+        },
+        {
+          "fold": 3,
+          "train_rows": 9948,
+          "val_rows": 2474,
+          "f1_score": 0.7231,
+          "macro_f1": 0.8539,
+          "pr_auc": 0.8255,
+          "roc_auc": 0.9727
+        },
+        {
+          "fold": 4,
+          "train_rows": 9931,
+          "val_rows": 2491,
+          "f1_score": 0.6751,
+          "macro_f1": 0.8294,
+          "pr_auc": 0.8002,
+          "roc_auc": 0.9761
+        },
+        {
+          "fold": 5,
+          "train_rows": 9957,
+          "val_rows": 2465,
+          "f1_score": 0.7143,
+          "macro_f1": 0.8503,
+          "pr_auc": 0.8216,
+          "roc_auc": 0.9832
+        }
+      ]
+    },
+    "linear_svm": {
+      "model_name": "linear_svm",
+      "stratification_basis": "opportunity_type + label",
+      "n_splits": 5,
+      "overall_oof": {
+        "support_total": 12422,
+        "support_legitimate": 11891,
+        "support_fraudulent": 531,
+        "accuracy": 0.9841,
+        "precision": 0.8957,
+        "recall": 0.7119,
+        "f1_score": 0.7933,
+        "macro_f1": 0.8925,
+        "pr_auc": 0.8499,
+        "roc_auc": 0.9765,
+        "confusion_matrix": {
+          "labels": [
+            "legitimate (0)",
+            "fraudulent (1)"
+          ],
+          "matrix": [
+            [
+              11847,
+              44
+            ],
+            [
+              153,
+              378
+            ]
+          ],
+          "tn": 11847,
+          "fp": 44,
+          "fn": 153,
+          "tp": 378
+        }
+      },
+      "by_opportunity_type": {
+        "Job": {
+          "support_total": 12000,
+          "support_legitimate": 11478,
+          "support_fraudulent": 522,
+          "accuracy": 0.9841,
+          "precision": 0.895,
+          "recall": 0.7184,
+          "f1_score": 0.797,
+          "macro_f1": 0.8944,
+          "pr_auc": 0.8516,
+          "roc_auc": 0.9763,
+          "confusion_matrix": {
+            "labels": [
+              "legitimate (0)",
+              "fraudulent (1)"
+            ],
+            "matrix": [
+              [
+                11434,
+                44
+              ],
+              [
+                147,
+                375
+              ]
+            ],
+            "tn": 11434,
+            "fp": 44,
+            "fn": 147,
+            "tp": 375
+          }
+        },
+        "Internship": {
+          "support_total": 422,
+          "support_legitimate": 413,
+          "support_fraudulent": 9,
+          "accuracy": 0.9858,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1_score": 0.5,
+          "macro_f1": 0.7464,
+          "pr_auc": 0.7715,
+          "roc_auc": 0.9863,
+          "confusion_matrix": {
+            "labels": [
+              "legitimate (0)",
+              "fraudulent (1)"
+            ],
+            "matrix": [
+              [
+                413,
+                0
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "tn": 413,
+            "fp": 0,
+            "fn": 6,
+            "tp": 3
+          }
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 9950,
+          "val_rows": 2472,
+          "f1_score": 0.8191,
+          "macro_f1": 0.906,
+          "pr_auc": 0.8483,
+          "roc_auc": 0.9697
+        },
+        {
+          "fold": 2,
+          "train_rows": 9902,
+          "val_rows": 2520,
+          "f1_score": 0.7541,
+          "macro_f1": 0.8724,
+          "pr_auc": 0.8344,
+          "roc_auc": 0.9815
+        },
+        {
+          "fold": 3,
+          "train_rows": 9948,
+          "val_rows": 2474,
+          "f1_score": 0.8128,
+          "macro_f1": 0.9021,
+          "pr_auc": 0.8687,
+          "roc_auc": 0.9755
+        },
+        {
+          "fold": 4,
+          "train_rows": 9931,
+          "val_rows": 2491,
+          "f1_score": 0.7935,
+          "macro_f1": 0.8928,
+          "pr_auc": 0.8449,
+          "roc_auc": 0.9737
+        },
+        {
+          "fold": 5,
+          "train_rows": 9957,
+          "val_rows": 2465,
+          "f1_score": 0.7821,
+          "macro_f1": 0.887,
+          "pr_auc": 0.8491,
+          "roc_auc": 0.9813
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Only 9 fraudulent Internship records exist in train_enriched.csv, so Internship slice metrics have high variance and may under-represent modern student-targeted internship scams."
+  ]
+}

@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ML artefacts and temporary files
+ml/saved_models/*.joblib
+ml/saved_models/*.pkl
+ml/datasets/*.csv
+ml/datasets/**/*.csv
+ml/datasets/*.zip
+ml/datasets/**/*.zip
+*.zip
+ml/tmp/
+*.tmp
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+.vite/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
